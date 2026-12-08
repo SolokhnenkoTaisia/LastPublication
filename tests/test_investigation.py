@@ -1,4 +1,3 @@
-
 import pytest
 
 from game.dialogues import DialogueResult
