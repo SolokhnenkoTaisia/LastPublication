@@ -1,4 +1,3 @@
-
 import pytest
 
 from game.characters import CHARACTERS
@@ -8,7 +7,6 @@ from game.dialogues import (
     DialogueOption,
     run_dialogue,
 )
-
 
 EXPECTED_DIALOGUES = {
     "robert_first_meeting",
@@ -65,11 +63,7 @@ def test_dialogues_have_correct_structure():
 def test_all_dialogues_can_be_started():
     """Проверяет запуск каждого диалога."""
     for dialogue_id, dialogue in DIALOGUES.items():
-        available_flags = {
-            option.required_flag
-            for option in dialogue.options
-            if option.required_flag is not None
-        }
+        available_flags = {option.required_flag for option in dialogue.options if option.required_flag is not None}
 
         result = run_dialogue(
             dialogue_id,
@@ -98,11 +92,7 @@ def test_dialogue_returns_selected_option_points():
 def test_dialogue_returns_selected_option_information():
     """Проверяет передачу дополнительной информации."""
     for dialogue_id, dialogue in DIALOGUES.items():
-        available_flags = {
-            option.required_flag
-            for option in dialogue.options
-            if option.required_flag is not None
-        }
+        available_flags = {option.required_flag for option in dialogue.options if option.required_flag is not None}
 
         result = run_dialogue(
             dialogue_id,
@@ -117,11 +107,7 @@ def test_dialogue_returns_selected_option_information():
 def test_dialogue_returns_granted_flag():
     """Проверяет выдачу сюжетных флагов."""
     for dialogue_id, dialogue in DIALOGUES.items():
-        available_flags = {
-            option.required_flag
-            for option in dialogue.options
-            if option.required_flag is not None
-        }
+        available_flags = {option.required_flag for option in dialogue.options if option.required_flag is not None}
 
         result = run_dialogue(
             dialogue_id,
@@ -151,10 +137,7 @@ def test_invalid_choice_does_not_crash():
 def test_conditional_dialogue_option_exists():
     """Проверяет наличие вариантов с сюжетными условиями."""
     conditional_options = [
-        option
-        for dialogue in DIALOGUES.values()
-        for option in dialogue.options
-        if option.required_flag is not None
+        option for dialogue in DIALOGUES.values() for option in dialogue.options if option.required_flag is not None
     ]
 
     assert conditional_options
@@ -165,8 +148,6 @@ def test_dialogue_options_have_valid_points():
     for dialogue in DIALOGUES.values():
         for option in dialogue.options:
             assert isinstance(option.points, int)
-
-
 
 
 def test_unknown_dialogue_raises_key_error():

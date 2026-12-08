@@ -1,4 +1,3 @@
-
 from game.results import display_results
 
 

@@ -1,5 +1,7 @@
-
+from game.endings import determine_ending, display_ending
 from game.menu import main_menu
+from game.results import complete_run
+from game.story import run_story
 
 
 def main() -> None:
@@ -14,7 +16,13 @@ def main() -> None:
         action = main_menu()
 
         if action == "new_game":
-            print("\nНовая игра пока находится в разработке.")
+            state = run_story()
+            ending = determine_ending(state)
+
+            display_ending(ending)
+            complete_run(ending)
+
+            print("\nРезультат расследования сохранён.")
 
         elif action == "exit":
             print("\nСпасибо за игру. До встречи в Блэквуде!")

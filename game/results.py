@@ -1,8 +1,6 @@
-
 import json
 from pathlib import Path
 from typing import Any
-
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "results.json"
 
@@ -49,10 +47,7 @@ def load_results() -> dict[str, Any]:
         or isinstance(completed_runs, bool)
         or completed_runs < 0
         or not isinstance(unlocked_endings, list)
-        or not all(
-            isinstance(ending, str) and ending in ENDING_NAMES
-            for ending in unlocked_endings
-        )
+        or not all(isinstance(ending, str) and ending in ENDING_NAMES for ending in unlocked_endings)
     ):
         return {
             "completed_runs": 0,
@@ -107,4 +102,3 @@ def display_results() -> None:
             print(f"- {ENDING_NAMES[ending]}")
 
     print("=" * 40)
-

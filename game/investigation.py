@@ -1,7 +1,5 @@
-
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
-
 
 if TYPE_CHECKING:
     from game.dialogues import DialogueResult
@@ -23,30 +21,21 @@ CLUES: dict[str, Clue] = {
     "jonathan_bank_documents": Clue(
         clue_id="jonathan_bank_documents",
         title="Банковские документы",
-        description=(
-            "Документы указывают на финансовые проблемы "
-            "молодёжного центра «Норт-Хаус»."
-        ),
+        description=("Документы указывают на финансовые проблемы " "молодёжного центра «Норт-Хаус»."),
         chapter=1,
         points=2,
     ),
     "jonathan_phone_records": Clue(
         clue_id="jonathan_phone_records",
         title="Телефонные записи Джонатана",
-        description=(
-            "Перед смертью Джонатан неоднократно связывался "
-            "с неизвестным абонентом."
-        ),
+        description=("Перед смертью Джонатан неоднократно связывался " "с неизвестным абонентом."),
         chapter=1,
         points=2,
     ),
     "victoria_notes": Clue(
         clue_id="victoria_notes",
         title="Личные записи Виктории",
-        description=(
-            "В записях Виктории упоминаются люди и события, "
-            "связанные с «Норт-Хаусом»."
-        ),
+        description=("В записях Виктории упоминаются люди и события, " "связанные с «Норт-Хаусом»."),
         chapter=2,
         points=3,
         grants_flag="victoria_notes",
@@ -54,50 +43,35 @@ CLUES: dict[str, Clue] = {
     "madison_old_object": Clue(
         clue_id="madison_old_object",
         title="Старая вещь",
-        description=(
-            "Джонатан обращался к Мэдисон с просьбой найти "
-            "старую вещь, связанную с «Норт-Хаусом»."
-        ),
+        description=("Джонатан обращался к Мэдисон с просьбой найти " "старую вещь, связанную с «Норт-Хаусом»."),
         chapter=3,
         points=1,
     ),
     "daniel_richard_conflict": Clue(
         clue_id="daniel_richard_conflict",
         title="Конфликт Дэниела и Ричарда",
-        description=(
-            "Выясняется, что между Дэниелом и Ричардом "
-            "существовал личный конфликт."
-        ),
+        description=("Выясняется, что между Дэниелом и Ричардом " "существовал личный конфликт."),
         chapter=3,
         points=1,
     ),
     "elizabeth_old_documents": Clue(
         clue_id="elizabeth_old_documents",
         title="Старые медицинские документы",
-        description=(
-            "Документы связывают Элизабет с событиями "
-            "в «Норт-Хаусе»."
-        ),
+        description=("Документы связывают Элизабет с событиями " "в «Норт-Хаусе»."),
         chapter=3,
         points=1,
     ),
     "sarah_photographs": Clue(
         clue_id="sarah_photographs",
         title="Фотографии Сары",
-        description=(
-            "Фотографии Сары могут подтвердить нарушения, "
-            "происходившие в молодёжном центре."
-        ),
+        description=("Фотографии Сары могут подтвердить нарушения, " "происходившие в молодёжном центре."),
         chapter=4,
         points=3,
     ),
     "north_house_archive": Clue(
         clue_id="north_house_archive",
         title="Архив «Норт-Хауса»",
-        description=(
-            "Архивные материалы раскрывают обстоятельства "
-            "трагедии 1999 года."
-        ),
+        description=("Архивные материалы раскрывают обстоятельства " "трагедии 1999 года."),
         chapter=4,
         points=3,
         grants_flag="north_house_link",
@@ -105,10 +79,7 @@ CLUES: dict[str, Clue] = {
     "anna_case_record": Clue(
         clue_id="anna_case_record",
         title="Материалы дела Анны",
-        description=(
-            "Старые материалы помогают установить личность "
-            "Анны Райт и её связь с трагедией."
-        ),
+        description=("Старые материалы помогают установить личность " "Анны Райт и её связь с трагедией."),
         chapter=4,
         points=3,
         grants_flag="anna_identity",
@@ -116,10 +87,7 @@ CLUES: dict[str, Clue] = {
     "matthew_articles": Clue(
         clue_id="matthew_articles",
         title="Старые статьи Мэттью",
-        description=(
-            "Публикации журналиста содержат сведения "
-            "о событиях вокруг «Норт-Хауса»."
-        ),
+        description=("Публикации журналиста содержат сведения " "о событиях вокруг «Норт-Хауса»."),
         chapter=4,
         points=2,
         grants_flag="matthew_family_checked",
@@ -127,10 +95,7 @@ CLUES: dict[str, Clue] = {
     "matthew_contradiction_evidence": Clue(
         clue_id="matthew_contradiction_evidence",
         title="Противоречие в показаниях",
-        description=(
-            "Обнаруженная информация противоречит словам "
-            "Мэттью и требует дополнительной проверки."
-        ),
+        description=("Обнаруженная информация противоречит словам " "Мэттью и требует дополнительной проверки."),
         chapter=5,
         points=3,
         grants_flag="matthew_contradiction",
@@ -211,17 +176,10 @@ class InvestigationState:
     def get_found_clues(self, chapter: int | None = None) -> list[Clue]:
         """Возвращает найденные улики, при необходимости — по главе."""
 
-        found = [
-            clue
-            for clue_id, clue in CLUES.items()
-            if clue_id in self.found_clues
-        ]
+        found = [clue for clue_id, clue in CLUES.items() if clue_id in self.found_clues]
 
         if chapter is not None:
-            found = [
-                clue for clue in found
-                if clue.chapter == chapter
-            ]
+            found = [clue for clue in found if clue.chapter == chapter]
 
         return found
 

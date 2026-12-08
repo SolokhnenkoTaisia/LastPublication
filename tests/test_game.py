@@ -1,11 +1,9 @@
-
 import json
 
 import pytest
 
-from game import results
+from game import menu, results
 
-from game import menu
 
 @pytest.fixture
 def temporary_results_file(tmp_path, monkeypatch):
@@ -213,6 +211,7 @@ def test_save_results_creates_parent_directory(tmp_path, monkeypatch):
 
     assert file_path.exists()
 
+
 def test_main_menu_new_game(monkeypatch, capsys):
     monkeypatch.setattr("builtins.input", lambda _: "1")
 
@@ -257,4 +256,3 @@ def test_main_menu_results(monkeypatch, capsys):
 
     assert menu.main_menu() == "exit"
     assert displayed == [True]
-
